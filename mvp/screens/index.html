@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olympiawerk Parken – Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* VOICE: klickbarer Produkt-Prototyp, ruhig und präzise wie ein gutes Finanz-Dashboard.
+   IDEA: drei iPhones auf einem Tisch – Admin, Kunde, Kontrolleur – die über eine gemeinsame Datenbank verbunden sind.
+   PICTURE: die drei Geräte selbst; rechts ein Regiepult mit Szenarien und Schritten.
+   COLOUR/TYPE: hellgraue Fläche, weiße Karten, schwarze Pill-Buttons, ein Violett als Akzent; Inter, Kennzeichen in Mono.
+   LAYOUT: Bühne skaliert auf Fensterbreite; Desktop-Modus zeigt nur den Admin in einem Browserfenster. */
+:root{--bg:#E9EBEF;--app:#F4F5F7;--card:#fff;--ink:#111214;--mut:#6B7079;--line:#E6E7EB;--soft:#F0F1F4;
+--vio:#6D4CFF;--vio2:#EEEAFF;--ok:#15803D;--ok2:#E3F5EA;--warn:#B45309;--warn2:#FDF0DC;--bad:#C62828;--bad2:#FDE7E7;--blue:#1D4ED8;--blue2:#E5ECFD}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:hidden;overflow-y:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+#stage{display:flex;gap:32px;padding:28px 28px 28px;align-items:flex-start;width:max-content;transform-origin:0 0}
+.col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.plabel{display:flex;align-items:center;gap:10px;font-weight:600}
+.plabel b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;font-size:13px}
+.plabel span{color:var(--mut);font-weight:500}
+.phone{width:360px;height:760px;background:#0E0F11;border-radius:56px;padding:11px;box-shadow:0 30px 60px rgba(17,18,20,.18),inset 0 0 0 2px #2a2b2e}
+.screen{position:relative;height:100%;border-radius:45px;overflow:hidden;background:var(--app);display:flex;flex-direction:column}
+.sbar{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;font-weight:600;font-size:14px;position:relative}
+.sbar .isl{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:112px;height:30px;border-radius:20px;background:#0E0F11}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.sbar .ic i{display:block;width:17px;height:10px;border-radius:3px;border:1.5px solid currentColor;position:relative}
+.sbar .ic i::after{content:"";position:absolute;inset:1.5px;right:4px;background:currentColor;border-radius:1px}
+.dark .sbar{color:#fff}
+.body{flex:1;overflow-y:auto;padding:6px 16px 28px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.home-ind{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:#111214;opacity:.85;z-index:30}
+.dark .home-ind{background:#fff}
+
+/* app components */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 14px}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.nav{display:flex;gap:2px;background:#E8E9ED;border-radius:999px;padding:3px}
+.nav button{padding:6px 8px;border-radius:999px;font-size:11.5px;font-weight:500;color:#3a3d44;white-space:nowrap}
+.nav button.on{background:var(--ink);color:#fff}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#c7b8ff,#6D4CFF);flex:none}
+h1{font-size:24px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin:0 0 4px}
+h2{font-size:16px;font-weight:600;margin:0}
+.sub{color:var(--mut);font-size:13px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.stack{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
+.pill.blk{background:var(--ink);color:#fff}
+.pill.wht{background:#fff;border:1px solid var(--line)}
+.pill.sm{height:30px;padding:0 12px;font-size:12px}
+.pill.full{width:100%;height:50px;font-size:15px}
+.pill:disabled{opacity:.35;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;background:var(--soft);color:#3a3d44}
+.c-direkt{background:var(--vio2);color:#4B2FD6}.c-manuell{background:#E9E9EC;color:#25272c}
+.c-easypark{background:var(--blue2);color:var(--blue)}.c-parkster{background:#DDF3F1;color:#0F766E}.c-parkimeter{background:#FDEBDD;color:#B4440E}
+.s-ok{background:var(--ok2);color:var(--ok)}.s-warn{background:var(--warn2);color:var(--warn)}.s-bad{background:var(--bad2);color:var(--bad)}.s-mut{background:var(--soft);color:var(--mut)}
+.plate{display:inline-flex;align-items:stretch;height:26px;border:1.5px solid #1b1c1f;border-radius:5px;overflow:hidden;background:#fff;font:700 13px/1 "JetBrains Mono",monospace;white-space:nowrap}
+.plate i{display:grid;place-items:center;width:13px;background:#1F4FC2;color:#fff;font:700 8px Inter,sans-serif;font-style:normal}
+.plate span{display:grid;place-items:center;padding:0 7px}
+.plate.lg{height:40px;font-size:21px}.plate.lg i{width:19px;font-size:10px}.plate.lg span{padding:0 12px}
+.list .it{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line)}
+.list .it:first-child{border-top:0}
+.it .grow{flex:1}
+.it small{display:block;color:var(--mut);font-size:12px}
+.click{cursor:pointer}
+.it.new{background:linear-gradient(90deg,var(--vio2),transparent);border-radius:12px;padding-left:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:500}
+.big{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.vio{background:var(--vio);color:#fff;border:0}
+.vio .sub{color:#DCD3FF}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--mut);font-weight:500;margin:2px 0 10px;font-size:13px}
+.field{display:grid;gap:5px;font-size:12px;color:var(--mut)}
+.field .in{height:44px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;color:var(--ink);font-size:15px;font-weight:500}
+.seg{display:flex;background:#E8E9ED;border-radius:14px;padding:3px}
+.seg span{flex:1;text-align:center;padding:9px 6px;border-radius:11px;font-size:12px;font-weight:600;color:#3a3d44}
+.seg span.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);color:var(--ink)}
+.alert{display:flex;align-items:center;gap:10px;border-radius:16px;padding:12px 14px;font-weight:600;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.photo{border-radius:14px;overflow:hidden;background:#cfd3da;display:block;width:100%}
+.photo svg{display:block;width:100%;height:auto}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:700}
+.idle{height:100%;display:grid;place-items:center;text-align:center;color:var(--mut);padding:30px}
+.simbar{background:#2b2d33;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;text-align:center;padding:6px;border-radius:10px;margin-bottom:12px}
+.mail{background:#fff;border-radius:18px;border:1px solid var(--line);padding:14px;font-size:13px}
+.mail .from{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.mail pre{white-space:pre-wrap;font:12px/1.5 "JetBrains Mono",monospace;background:var(--soft);border-radius:10px;padding:10px;margin:8px 0 0}
+.tarif{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
+.tarif.on{border-color:var(--ink)}
+.tarif b{font-size:15px}
+.radio{width:18px;height:18px;border-radius:50%;border:2px solid #c4c7ce;flex:none}
+.on .radio{border:5px solid var(--ink)}
+.hero{border-radius:22px;overflow:hidden;background:#1a1b1f;color:#fff;padding:18px;position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>*{position:relative}
+.timeline{display:grid;gap:10px;font-size:12px}
+.timeline div{display:flex;gap:10px}
+.timeline b{font-weight:600;min-width:38px;color:var(--mut)}
+.statusset{display:flex;flex-wrap:wrap;gap:6px}
+
+/* modal / sheet inside phone */
+.ovl{position:absolute;inset:0;background:rgba(17,18,20,.45);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:28px 28px 0 0;padding:20px 18px 34px;display:grid;gap:12px;animation:up .32s cubic-bezier(.22,1,.36,1)}
+.sheet.dk{background:#1c1d21;color:#fff}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.opt b{display:block;font-size:14px}.opt small{color:var(--mut);font-size:12px}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.opt .ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:700;flex:none}
+
+/* camera */
+.cam{position:absolute;inset:0;background:#0b0c0e;display:flex;flex-direction:column}
+.cam .vf{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.cam .vf svg{width:130%}
+.cam .frame{position:absolute;left:50%;top:50%;width:190px;height:70px;transform:translate(-50%,-12%);border:2.5px solid #fff;border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.cam .ctl{height:150px;display:grid;place-items:center;color:#fff}
+.shutter{width:72px;height:72px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.shutter i{width:58px;height:58px;border-radius:50%;background:#fff}
+
+/* highlight */
+.go{position:relative;z-index:5;animation:pulse 1.4s ease-in-out infinite;outline:3px solid var(--vio);outline-offset:3px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(109,76,255,.55)}50%{box-shadow:0 0 0 9px rgba(109,76,255,0)}}
+.tip{position:absolute;z-index:40;left:50%;transform:translateX(-50%);bottom:18px;background:var(--vio);color:#fff;font-size:12px;font-weight:600;padding:8px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 8px 20px rgba(109,76,255,.35);pointer-events:none}
+
+/* legend */
+.legend{width:340px;flex:none;display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
+.panel{background:#fff;border-radius:22px;padding:16px;border:1px solid var(--line)}
+.panel h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mut)}
+.mode{display:flex;gap:4px;background:#E8E9ED;border-radius:999px;padding:4px}
+.mode button{flex:1;height:36px;border-radius:999px;font-weight:600;font-size:13px}
+.mode button.on{background:var(--ink);color:#fff}
+.grp{font-size:11px;font-weight:600;color:var(--mut);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.grp:first-of-type{margin-top:0}
+.sc{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;font-weight:500;font-size:13px}
+.sc:hover{background:var(--soft)}
+.sc.on{background:var(--ink);color:#fff}
+.sc em{font-style:normal;font-size:11px;opacity:.6;margin-left:auto}
+.steps{display:grid;gap:4px;max-height:320px;overflow-y:auto}
+.st{display:flex;gap:10px;padding:8px;border-radius:12px;font-size:12.5px;line-height:1.35;color:var(--mut)}
+.st b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--soft);color:var(--ink);font-size:11px;flex:none}
+.st.done{color:#9aa0a8}.st.done b{background:var(--ok2);color:var(--ok)}
+.st.cur{background:var(--vio2);color:var(--ink)}.st.cur b{background:var(--vio);color:#fff}
+.st strong{display:block;color:var(--ink);font-weight:600}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.clock{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.clock b{font:700 20px "JetBrains Mono",monospace}
+.note{font-size:12px;color:var(--mut);margin:0}
+
+/* desktop admin */
+.browser{width:1240px;height:800px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(17,18,20,.16);display:flex;flex-direction:column}
+.chrome{height:42px;background:#F1F2F5;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line)}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#d6d8dd}
+.chrome .url{margin-left:20px;flex:1;max-width:520px;height:26px;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:12px;color:var(--mut)}
+.desk{flex:1;overflow-y:auto;background:var(--app);padding:22px 34px 40px}
+.desk .top{margin-bottom:22px}.desk .nav button{padding:8px 18px;font-size:13px}
+.desk h1{font-size:34px}
+.desk .dgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.desk .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.desk .two{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.desk .narrow{max-width:760px}
+.desk .photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.desk .photo{background:#cfd3da}.desk .photo svg{height:230px;width:auto;margin:0 auto}
+.desk .card{padding:20px;border-radius:22px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,"0");
+const hm=m=>`${pad(Math.floor(m/60)%24)}:${pad(m%60)}${m>=1440?" (+1 Tag)":""}`;
+const eur=c=>(c/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+const norm=p=>p.toUpperCase().replace(/[\s.\-]/g,"");
+const plate=(p,lg)=>`<span class="plate${lg?" lg":""}"><i>D</i><span>${p}</span></span>`;
+const SRC={direkt:"Direkt",manuell:"Manuell",easypark:"Easypark",parkster:"Parkster",parkimeter:"Parkimeter"};
+const srcChip=s=>`<span class="chip c-${s}">${SRC[s]}</span>`;
+const STAT={bezahlt:["Bezahlt","s-ok"],offen:["Zahlung offen","s-warn"],reserviert:["Reserviert","s-warn"],abgebrochen:["Abgebrochen","s-mut"],aktiv:["Aktiv","s-ok"],beendet:["Beendet","s-mut"]};
+const statChip=b=>{const k=b.src==="direkt"||b.src==="manuell"?b.status:(S.now>b.end?"beendet":"aktiv");const [t,c]=STAT[k]||[k,"s-mut"];return `<span class="chip ${c}">${t}</span>`};
+const VST={offen:["Offen","s-bad"],bearbeitung:["In Bearbeitung","s-warn"],erledigt:["Erledigt","s-ok"],eingestellt:["Eingestellt","s-mut"]};
+
+function car(p,ts,dark){
+  return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="g${ts?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?"#2b2f36":"#b9c0ca"}"/><stop offset="1" stop-color="${dark?"#121418":"#8d95a1"}"/></linearGradient></defs>
+  <rect width="320" height="210" fill="url(#g${ts?1:0})"/>
+  <rect x="0" y="168" width="320" height="42" fill="${dark?"#0c0d10":"#6f7782"}"/>
+  <path d="M58 150 Q60 92 92 78 L228 78 Q260 92 262 150 Z" fill="#3c4350"/>
+  <path d="M84 104 Q92 84 108 84 L212 84 Q228 84 236 104 Z" fill="#9fb3c8" opacity=".75"/>
+  <rect x="46" y="128" width="228" height="48" rx="14" fill="#4a5261"/>
+  <rect x="54" y="134" width="42" height="13" rx="5" fill="#d7262f"/><rect x="224" y="134" width="42" height="13" rx="5" fill="#d7262f"/>
+  <rect x="62" y="176" width="34" height="18" rx="5" fill="#1b1d22"/><rect x="224" y="176" width="34" height="18" rx="5" fill="#1b1d22"/>
+  <rect x="108" y="146" width="104" height="24" rx="3" fill="#fff" stroke="#1b1c1f" stroke-width="1.5"/>
+  <rect x="108" y="146" width="11" height="24" fill="#1F4FC2"/>
+  </svg>${''}`.replace("</svg>",`<text x="165" y="163" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#111">${p}</text>${ts?`<rect x="8" y="8" width="132" height="20" rx="6" fill="rgba(0,0,0,.55)"/><text x="16" y="22" font-family="JetBrains Mono,monospace" font-size="10" fill="#fff">${ts}</text>`:""}</svg>`);
+}
+function qr(seed){
+  let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;
+  const n=25,s=6;let r="";
+  const fin=(x,y)=>`<rect x="${x*s}" y="${y*s}" width="${7*s}" height="${7*s}" fill="#111"/><rect x="${(x+1)*s}" y="${(y+1)*s}" width="${5*s}" height="${5*s}" fill="#fff"/><rect x="${(x+2)*s}" y="${(y+2)*s}" width="${3*s}" height="${3*s}" fill="#111"/>`;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;h=(h*1103515245+12345)>>>0;if(h>>>16&1)r+=`<rect x="${x*s}" y="${y*s}" width="${s}" height="${s}" fill="#111"/>`}
+  return `<svg viewBox="0 0 ${n*s} ${n*s}" width="132" height="132" xmlns="http://www.w3.org/2000/svg"><rect width="${n*s}" height="${n*s}" fill="#fff"/>${r}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`;
+}
+const ts=m=>`02.12.2026 ${hm(m)}:${pad((m*7)%60)}`;
+
+/* ---------- state ---------- */
+let S,mode="mobile",SC=0,IDX=0;
+function seed(){
+  const b=(id,p,src,start,end,o={})=>({id,plate:p,src,start,end,status:"bezahlt",price:o.price||0,cust:o.cust||"–",inv:o.inv||null,ext:o.ext||null,created:o.created||start,log:o.log||[[start,"Buchung angelegt"]]});
+  return [
+    b(1,"M-OW 2210","easypark",13*60+10,16*60,{ext:"EP-88102",price:900}),
+    b(2,"M-KL 884","parkster",12*60+30,15*60+30,{ext:"PS-55120",price:900}),
+    b(3,"FS-AB 12","parkimeter",8*60,20*60,{ext:"PM-30018",price:1400}),
+    b(4,"M-TR 4501","direkt",9*60,23*60+59,{price:1400,cust:"Murat Yilmaz",inv:"RE-2026-0139"}),
+    b(5,"DAH-P 77","manuell",7*60,19*60,{price:1400,cust:"Firma Krämer GmbH",inv:"RE-2026-0140"}),
+    b(6,"M-EX 501","easypark",11*60,13*60+40,{ext:"EP-88044",price:800}),
+    b(7,"M-OC 1080","direkt",10*60,18*60,{price:1400,cust:"Anna Roth",inv:"RE-2026-0141"}),
+    b(8,"M-HA 3312","parkster",14*60,17*60,{ext:"PS-55197",price:900})
+  ];
+}
+function fresh(){
+  S={now:14*60+10,bookings:seed(),viol:[],sight:[],ctrls:[{name:"Kai Brandt",email:"kai@olympiawerk.de",st:"Aktiv"}],review:[],newB:null,newV:null,
+     A:{v:"dash",id:null},B:{v:"idle"},C:{v:"home",plate:"",ocr:"",conf:0,res:null,sid:null,photo:1},M:{A:null,B:null,C:null},
+     cust:{name:"Lena Hoffmann",plate:"MÜ-XYZ 1234",logged:false},ctrlUser:"Kai Brandt",inv:143};
+}
+function check(p){
+  const n=norm(p),bs=S.bookings.filter(b=>norm(b.plate)===n&&!["abgebrochen","reserviert"].includes(b.status));
+  const v=bs.find(b=>b.start<=S.now&&S.now<=b.end);if(v)return{t:"ok",b:v};
+  const e=bs.filter(b=>b.end<S.now).sort((a,b)=>b.end-a.end)[0];if(e)return{t:"exp",b:e};
+  return{t:"nf"};
+}
+function addBooking(o){const id=S.bookings.length+1;const b={id,status:"bezahlt",price:1400,cust:"–",inv:null,ext:null,created:S.now,log:[[S.now,"Buchung angelegt"]],...o};S.bookings.push(b);S.newB=id;return b}
+function newInv(){return `RE-2026-0${S.inv++}`}
+
+/* ---------- ADMIN views ---------- */
+function aTop(){
+  const t=S.A.v,act=k=>({dash:["dash"],book:["bookings","booking","newb","sent"],viol:["viols","viol"],more:["more","ctrls","ctrlnew","review"]})[k].includes(t)?"on":"";
+  return `<div class="top"><div class="logo">OW</div><div class="nav">
+  <button class="${act("dash")}" data-nav="dash" data-id="a-tab-dash">Übersicht</button>
+  <button class="${act("book")}" data-nav="bookings" data-id="a-tab-book">Buchungen</button>
+  <button class="${act("viol")}" data-nav="viols" data-id="a-tab-viol">Verstöße${S.viol.some(v=>v.st==="offen")?` <span class="dot" style="background:#ef4444;display:inline-block"></span>`:""}</button>
+  <button class="${act("more")}" data-nav="more" data-id="a-tab-more">Mehr</button></div>${mode==="desktop"?`<div class="row"><span class="pill wht sm">⚙</span><div class="av"></div></div>`:""}</div>`;
+}
+function bRow(b){
+  return `<div class="it click${S.newB===b.id?" new":""}" data-nav="booking" data-arg="${b.id}" ${S.newB===b.id?'data-id="a-row-new"':""}>
+  ${plate(b.plate)}<div class="grow"><small>${hm(b.start)} – ${hm(b.end)}</small></div>${srcChip(b.src)}${mode==="desktop"?statChip(b):""}</div>`;
+}
+function vRow(v){
+  return `<div class="it click${S.newV===v.id?" new":""}" data-nav="viol" data-arg="${v.id}" ${S.newV===v.id?'data-id="a-viol-row"':""}>
+  ${plate(v.plate)}<div class="grow"><small>${v.typ} · ${hm(v.t1)} / ${hm(v.t2)}</small></div><span class="chip ${VST[v.st][1]}">${VST[v.st][0]}</span></div>`;
+}
+const sorted=()=>[...S.bookings].sort((a,b)=>b.created-a.created||b.id-a.id);
+const A={
+  dash(){
+    const all=S.bookings.filter(b=>!["abgebrochen","reserviert"].includes(b.status));
+    const dir=all.filter(b=>b.src==="direkt"||b.src==="manuell").length;
+    const act=all.filter(b=>b.start<=S.now&&S.now<=b.end).length;
+    const open=S.bookings.filter(b=>b.status==="offen").length;
+    const nv=S.viol.filter(v=>v.st==="offen").length;
+    const alerts=(S.review.length?`<div class="alert s-warn click" data-nav="review" data-id="a-review"><span class="dot" style="background:#B45309"></span>${S.review.length} Mail zu prüfen<span style="margin-left:auto">›</span></div>`:"")+
+      (nv?`<div class="alert s-bad click" data-nav="viols" data-id="a-viol-alert"><span class="dot" style="background:#C62828"></span>${nv} neuer Parkverstoß<span style="margin-left:auto">›</span></div>`:"");
+    const k=`<div class="card vio"><p class="sub">Direktanteil heute</p><div class="between" style="margin-top:8px"><span class="big">${Math.round(dir/all.length*100)} %</span><span class="chip" style="background:rgba(255,255,255,.18);color:#fff">ohne Provision</span></div><p class="sub" style="margin-top:8px">${dir} von ${all.length} Buchungen direkt</p></div>`;
+    const sm=`<div class="card"><p class="sub">Aktiv jetzt</p><div class="big" style="margin-top:6px">${act}</div></div><div class="card"><p class="sub">Zahlung offen</p><div class="big" style="margin-top:6px">${open}</div></div>`;
+    const lst=`<div class="card"><div class="between"><h2>Neueste Buchungen</h2><button class="pill wht sm" data-nav="bookings">Alle</button></div><div class="list" style="margin-top:6px">${sorted().slice(0,mode==="desktop"?7:4).map(bRow).join("")}</div></div>`;
+    const head=`<h1>Guten Tag, Sandra!</h1><div class="between" style="margin:10px 0 14px"><div class="row"><span class="pill wht sm">Heute</span><span class="pill wht sm">Export</span></div><button class="pill blk sm" data-nav="newb" data-id="a-new">+ Buchung</button></div>`;
+    if(mode==="desktop"){
+      const vl=S.viol.length?S.viol.map(vRow).join(""):`<p class="sub" style="padding:10px 0">Keine Verstöße heute.</p>`;
+      return aTop()+head+`<div class="stack">${alerts}</div><div class="kgrid" style="margin:16px 0">${k}${sm}<div class="card"><p class="sub">Neue Verstöße</p><div class="big" style="margin-top:6px">${nv}</div></div></div><div class="two">${lst}<div class="card"><h2>Parkverstöße</h2><div class="list" style="margin-top:6px">${vl}</div></div></div>`;
+    }
+    return aTop()+head+`<div class="stack">${alerts}${k}<div class="grid2">${sm}</div>${lst}</div>`;
+  },
+  bookings(){
+    return aTop()+`<div class="between" style="margin-bottom:12px"><h1>Buchungen</h1><button class="pill blk sm" data-nav="newb" data-id="a-new">+ Buchung</button></div>
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px"><span class="chip" style="background:var(--ink);color:#fff">Alle</span>${Object.keys(SRC).map(s=>`<span class="chip c-${s}">${SRC[s]}</span>`).join("")}</div>
+    <div class="card"><div class="list">${sorted().map(bRow).join("")}</div></div>`;
+  },
+  booking(){
+    const b=S.bookings.find(x=>x.id===S.A.id);const plat=b.src!=="direkt"&&b.src!=="manuell";
+    return aTop()+`<button class="back" data-nav="bookings">‹ Buchungen</button><div class="${mode==="desktop"?"narrow":""}">
+    <div class="card"><div class="between">${plate(b.plate,1)}${statChip(b)}</div><div class="row" style="margin-top:12px">${srcChip(b.src)}<span class="sub">#${1000+b.id}</span></div></div>
+    <div class="card" style="margin-top:10px"><dl class="kv">
+      <dt>Zeitraum</dt><dd>${hm(b.start)} – ${hm(b.end)}</dd><dt>Kunde</dt><dd>${b.cust}</dd><dt>Preis</dt><dd>${eur(b.price)}</dd>
+      <dt>Zahlung</dt><dd>${plat?"über "+SRC[b.src]:b.status==="offen"?"Stripe-Link offen":b.status==="bezahlt"?"Stripe ✓":"–"}</dd>
+      <dt>Rechnung</dt><dd>${plat?"durch Plattform":b.inv||"–"}</dd>${b.ext?`<dt>Externe ID</dt><dd class="mono">${b.ext}</dd>`:""}
+    </dl></div>
+    <div class="card" style="margin-top:10px"><h2 style="margin-bottom:10px">Verlauf</h2><div class="timeline">${b.log.map(([t,x])=>`<div><b>${hm(t)}</b>${x}</div>`).join("")}</div></div></div>`;
+  },
+  viols(){
+    return aTop()+`<h1 style="margin-bottom:12px">Parkverstöße</h1><div class="row" style="gap:6px;margin-bottom:12px"><span class="chip" style="background:var(--ink);color:#fff">Alle</span><span class="chip s-bad">Offen</span><span class="chip">Erledigt</span><span class="pill wht sm" style="margin-left:auto">CSV</span></div>
+    <div class="card">${S.viol.length?`<div class="list">${S.viol.map(vRow).join("")}</div>`:`<p class="sub" style="padding:14px 0;text-align:center">Noch keine Verstöße.</p>`}</div>`;
+  },
+  viol(){
+    const v=S.viol.find(x=>x.id===S.A.id);
+    return aTop()+`<button class="back" data-nav="viols">‹ Parkverstöße</button>
+    <div class="card"><div class="between">${plate(v.plate,1)}<span class="chip ${VST[v.st][1]}">${VST[v.st][0]}</span></div><p class="sub" style="margin-top:10px">${v.typ}</p></div>
+    <div class="${mode==="desktop"?"photos":"stack"}" style="margin-top:10px">
+      <div class="card"><div class="between" style="margin-bottom:8px"><h2>Foto 1</h2><span class="sub mono">${hm(v.t1)}</span></div><div class="photo">${car(v.plate,ts(v.t1))}</div></div>
+      <div class="card"><div class="between" style="margin-bottom:8px"><h2>Foto 2</h2><span class="sub mono">${hm(v.t2)}</span></div><div class="photo">${car(v.plate,ts(v.t2))}</div></div>
+    </div>
+    <div class="card" style="margin-top:10px"><dl class="kv"><dt>Abstand</dt><dd>${v.t2-v.t1} Min.</dd><dt>Kontrolleur</dt><dd>${v.by}</dd><dt>Erkennung</dt><dd>${v.conf} %</dd><dt>Abgleich</dt><dd>2× ohne gültige Buchung</dd>${v.last?`<dt>Letzte Buchung</dt><dd>${v.last}</dd>`:""}<dt>Zeitstempel</dt><dd>Server</dd></dl></div>
+    <div class="card" style="margin-top:10px"><h2 style="margin-bottom:10px">Status</h2><div class="statusset">${Object.entries(VST).map(([k,[t]])=>`<button class="pill sm ${v.st===k?"blk":"wht"}" data-vst="${k}">${t}</button>`).join("")}</div>
+    <div class="field" style="margin-top:12px">Notiz<div class="in" style="height:60px;color:var(--mut);font-weight:400">Brief vorbereitet …</div></div></div>`;
+  },
+  newb(){
+    return aTop()+`<button class="back" data-nav="bookings">‹ Buchungen</button><h1 style="margin-bottom:12px">Buchung anlegen</h1><div class="stack ${mode==="desktop"?"narrow":""}">
+    <div class="field">Name<div class="in">Thomas Becker</div></div><div class="field">E-Mail<div class="in">t.becker@mail.de</div></div>
+    <div class="field">Kennzeichen<div class="in mono">M-TB 2525</div></div><div class="grid2"><div class="field">Von<div class="in">02.12. 15:00</div></div><div class="field">Bis<div class="in">03.12. 15:00</div></div></div>
+    <div class="field">Tarif<div class="in">Tagesticket · 14,00 €</div></div>
+    <div class="field">Zahlung<div class="seg"><span class="on">Zahlungslink senden</span><span>Bereits bezahlt</span></div></div>
+    <button class="pill blk full" data-id="a-send-invoice">Rechnung & Zahlungslink senden</button></div>`;
+  },
+  sent(){
+    const b=S.bookings.find(x=>x.id===S.A.id);
+    return aTop()+`<button class="back" data-nav="bookings">‹ Buchungen</button><div class="card center" style="padding:20px">
+    <div class="ring s-ok">✓</div><h2>Rechnung ${b.inv} gesendet</h2><p class="sub">an t.becker@mail.de · mit Zahlungslink und QR-Code</p>${qr(b.inv)}<span class="chip s-warn">Zahlung offen</span>
+    <p class="sub" style="font-size:12px">Sobald Stripe die Zahlung meldet, wird die Buchung automatisch als bezahlt markiert.</p></div>`;
+  },
+  more(){
+    return aTop()+`<h1 style="margin-bottom:12px">Mehr</h1><div class="card"><div class="list">
+    <div class="it click" data-nav="ctrls" data-id="a-more-ctrl"><div class="grow"><b>Kontrolleure</b><small>${S.ctrls.length} Zugänge</small></div>›</div>
+    <div class="it click" data-nav="review"><div class="grow"><b>Zu prüfen</b><small>Nicht lesbare Mails</small></div>${S.review.length?`<span class="chip s-warn">${S.review.length}</span>`:""}›</div>
+    <div class="it"><div class="grow"><b>Tarife</b><small>2 Std. · Tag · Woche</small></div>›</div>
+    <div class="it"><div class="grow"><b>Einstellungen</b><small>Kapazität 60 · Freiparkzeit 30 Min.</small></div>›</div></div></div>`;
+  },
+  ctrls(){
+    return aTop()+`<button class="back" data-nav="more">‹ Mehr</button><div class="between" style="margin-bottom:12px"><h1>Kontrolleure</h1><button class="pill blk sm" data-nav="ctrlnew" data-id="a-ctrl-new">+ Anlegen</button></div>
+    <div class="card"><div class="list">${S.ctrls.map(c=>`<div class="it"><div class="av" style="width:34px;height:34px"></div><div class="grow"><b>${c.name}</b><small>${c.email}</small></div><span class="chip ${c.st==="Aktiv"?"s-ok":"s-warn"}">${c.st}</span></div>`).join("")}</div></div>`;
+  },
+  ctrlnew(){
+    return aTop()+`<button class="back" data-nav="ctrls">‹ Kontrolleure</button><h1 style="margin-bottom:12px">Kontrolleur anlegen</h1><div class="stack">
+    <div class="field">Name<div class="in">Jonas Weber</div></div><div class="field">E-Mail<div class="in">jonas.weber@olympiawerk.de</div></div>
+    <p class="sub">Jonas erhält ein Einmal-Passwort per Mail (72 Std. gültig) und muss es beim ersten Login ändern.</p>
+    <button class="pill blk full" data-id="a-ctrl-send">Einladung senden</button></div>`;
+  },
+  review(){
+    if(!S.review.length)return aTop()+`<button class="back" data-nav="more">‹ Mehr</button><h1>Zu prüfen</h1><p class="sub">Alles erledigt.</p>`;
+    return aTop()+`<button class="back" data-nav="dash">‹ Übersicht</button><h1 style="margin-bottom:12px">Zu prüfen</h1>
+    <div class="mail"><div class="from"><span class="chip c-parkimeter">Parkimeter</span><span class="sub">heute ${hm(S.now-2)}</span></div><b>Buchungsbestätigung PM-30244</b>
+    <pre>Reservierung: PM-30244
+Zeitraum: 02.12. 14:00 – 18:00
+Fahrzeug / Notiz: "silberner
+Golf, fs pm-77"</pre></div>
+    <div class="card" style="margin-top:10px"><dl class="kv"><dt>Buchungsnr.</dt><dd>PM-30244 ✓</dd><dt>Zeitraum</dt><dd>14:00 – 18:00 ✓</dd><dt>Kennzeichen</dt><dd style="color:var(--bad)">nicht erkannt</dd></dl>
+    <div class="field" style="margin-top:12px">Kennzeichen ergänzen<div class="in mono">FS-PM 77</div></div>
+    <button class="pill blk full" style="margin-top:12px" data-id="a-review-save">Buchung übernehmen</button></div>`;
+  }
+};
+
+/* ---------- CUSTOMER views ---------- */
+const bTop=()=>`<div class="top"><div class="row"><div class="logo">OW</div><b>Olympiawerk Parken</b></div><div class="av"></div></div>`;
+const B={
+  idle(){return `<div class="idle"><div><div class="logo" style="margin:0 auto 12px;background:#c9ccd3">OW</div>In diesem Schritt nicht beteiligt</div></div>`},
+  landing(){
+    return bTop()+`<div class="hero"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#24262c"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${14+i*44}" y="70" width="34" height="80" rx="4" fill="none" stroke="#3a3d45" stroke-width="2"/>`).join("")}<rect x="102" y="92" width="34" height="50" rx="8" fill="#6D4CFF"/></svg>
+    <span class="chip" style="background:rgba(255,255,255,.15);color:#fff;align-self:flex-start">23 Plätze frei</span><h1 style="color:#fff;margin-top:8px">Parken am Olympiawerk</h1><p class="sub" style="color:#c9ccd3">München · direkt buchen, ohne Plattformgebühr</p></div>
+    <div class="seg" style="margin:14px 0"><span class="on">Heute, 02.12.</span><span>Morgen</span><span>Datum</span></div>
+    <div class="stack"><div class="tarif"><div class="row"><span class="radio"></span><div><b>2 Stunden</b><p class="sub">bis ${hm(S.now+120)}</p></div></div><b>6,00 €</b></div>
+    <div class="tarif on"><div class="row"><span class="radio"></span><div><b>Tagesticket</b><p class="sub">bis 23:59</p></div></div><b>14,00 €</b></div>
+    <div class="tarif"><div class="row"><span class="radio"></span><div><b>Woche</b><p class="sub">7 Tage</p></div></div><b>59,00 €</b></div></div>
+    <button class="pill blk full" style="margin-top:14px" data-id="b-next">Weiter</button>`;
+  },
+  login(){
+    return bTop()+`<div style="margin-top:40px" class="center"><div class="ring" style="background:var(--vio2);color:var(--vio)">P</div><h1>Anmelden, um zu buchen</h1><p class="sub">Ihre Buchungen und Rechnungen an einem Ort.</p></div>
+    <div class="stack" style="margin-top:28px"><button class="pill blk full" data-id="b-apple"> Mit Apple anmelden</button><button class="pill wht full"><b style="color:#4285F4">G</b> Mit Google anmelden</button></div>
+    <p class="sub" style="text-align:center;margin-top:16px;font-size:12px">Mit der Anmeldung akzeptieren Sie AGB und Datenschutz.</p>`;
+  },
+  vehicle(){
+    return bTop()+`<h1 style="margin:10px 0 4px">Ihr Fahrzeug</h1><p class="sub" style="margin-bottom:16px">Angemeldet als ${S.cust.name}</p><div class="stack">
+    <div class="field">Kennzeichen<div class="in mono" style="font-size:18px">${S.cust.plate}</div></div><div class="field">Bezeichnung (optional)<div class="in">Mein Golf</div></div>
+    <div class="card row" style="background:var(--soft);border:0"><span class="sub" style="font-size:12px">Die Kontrolle erkennt Ihr Fahrzeug über dieses Kennzeichen. Bitte genau eingeben.</span></div>
+    <button class="pill blk full" data-id="b-save-veh">Fahrzeug speichern</button></div>`;
+  },
+  summary(){
+    return bTop()+`<button class="back">‹ Zurück</button><h1 style="margin-bottom:14px">Zusammenfassung</h1><div class="card"><dl class="kv">
+    <dt>Tarif</dt><dd>Tagesticket</dd><dt>Zeitraum</dt><dd>heute ${hm(S.now)} – 23:59</dd><dt>Fahrzeug</dt><dd>${plate(S.cust.plate)}</dd><dt>Ort</dt><dd>Olympiawerk, Gelände</dd></dl>
+    <div class="between" style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>Gesamt</b><b style="font-size:20px">14,00 €</b></div></div>
+    <div class="row" style="margin:14px 2px"><span style="width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px">✓</span><span class="sub">Ich akzeptiere AGB und Datenschutz.</span></div>
+    <button class="pill blk full" data-id="b-pay"> Pay · 14,00 € bezahlen</button><p class="sub" style="text-align:center;margin-top:10px;font-size:12px">Sichere Zahlung über Stripe · Karte, Apple Pay, Google Pay</p>`;
+  },
+  success(){
+    const b=S.bookings.find(x=>x.id===S.newB)||{};
+    return bTop()+`<div class="center" style="margin-top:22px"><div class="ring s-ok">✓</div><h1>Buchung bestätigt</h1><p class="sub">Gute Fahrt und schönen Aufenthalt!</p></div>
+    <div class="card" style="margin-top:18px"><div class="between">${plate(S.cust.plate,1)}<span class="chip s-ok">Gültig</span></div><dl class="kv" style="margin-top:12px"><dt>Gültig</dt><dd>${hm(b.start||S.now)} – 23:59</dd><dt>Betrag</dt><dd>14,00 €</dd><dt>Rechnung</dt><dd>${b.inv||""}</dd></dl></div>
+    <div class="alert" style="background:var(--soft);margin-top:10px;font-weight:500">✉ Rechnung wurde an lena.h@icloud.com gesendet</div>
+    <button class="pill wht full" style="margin-top:12px">Meine Buchungen</button>`;
+  },
+  cancelled(){
+    const b=S.bookings.find(x=>x.id===S.newB);const exp=b&&b.status==="abgebrochen";
+    return bTop()+`<div class="center" style="margin-top:40px"><div class="ring ${exp?"s-mut":"s-warn"}">${exp?"×":"!"}</div><h1>${exp?"Reservierung verfallen":"Zahlung abgebrochen"}</h1><p class="sub">${exp?"Der Platz ist wieder frei. Sie können jederzeit neu buchen.":`Ihr Platz ist noch bis ${hm(b.created+15)} reserviert.`}</p></div>
+    <button class="pill blk full" style="margin-top:28px">${exp?"Neu buchen":"Erneut bezahlen"}</button>`;
+  },
+  inbox(){
+    const b=S.bookings.find(x=>x.id===S.newB);
+    return `<div class="simbar">Postfach von Thomas Becker</div><div class="mail"><div class="from"><div class="logo">OW</div><div><b>Olympiawerk Parken</b><p class="sub">an t.becker@mail.de · ${hm(S.now)}</p></div></div>
+    <b>Ihre Rechnung ${b.inv} – Parkplatz am Olympiawerk</b><p style="margin:8px 0">Hallo Herr Becker,<br>vielen Dank für Ihre Reservierung per Telefon. Bitte bezahlen Sie bequem online:</p>
+    <dl class="kv"><dt>Kennzeichen</dt><dd>M-TB 2525</dd><dt>Zeitraum</dt><dd>02.12. 15:00 – 03.12. 15:00</dd><dt>Betrag</dt><dd>14,00 €</dd></dl>
+    <div class="center" style="margin:12px 0">${qr(b.inv)}<span class="sub" style="font-size:11px">QR-Code scannen oder Button nutzen</span></div>
+    <button class="pill blk full" data-id="b-mail-pay">Jetzt bezahlen</button><p class="sub" style="font-size:11px;margin-top:8px">Rechnung als PDF im Anhang</p></div>`;
+  },
+  paypage(){
+    return `<div class="simbar">Stripe-Zahlungsseite</div><div class="card"><p class="sub">Olympiawerk Parken</p><div class="big" style="margin:6px 0 4px">14,00 €</div><p class="sub">Rechnung ${S.bookings.find(x=>x.id===S.newB).inv}</p></div>
+    <div class="stack" style="margin-top:12px"><button class="pill blk full"> Pay</button><div class="sub" style="text-align:center">oder mit Karte</div>
+    <div class="field">Kartennummer<div class="in mono">4242 4242 4242 4242</div></div><div class="grid2"><div class="field">Ablauf<div class="in">12/28</div></div><div class="field">CVC<div class="in">123</div></div></div>
+    <button class="pill blk full" data-id="b-pay-link" style="background:var(--vio)">14,00 € bezahlen</button></div>`;
+  },
+  paid(){return `<div class="simbar">Stripe-Zahlungsseite</div><div class="center" style="margin-top:60px"><div class="ring s-ok">✓</div><h1>Zahlung erfolgreich</h1><p class="sub">Eine Bestätigung wurde an t.becker@mail.de gesendet.</p></div>`},
+  ext(){
+    const run=S.B.run;
+    return `<div class="simbar">Simulation · fremde Plattform-App (Easypark)</div><div class="card" style="background:#fff"><p class="sub">Zone</p><h2 style="font-size:20px;margin:4px 0">Olympiawerk Gelände · 80933</h2><p class="sub">Tarif des Betreibers</p></div>
+    <div class="card" style="margin-top:10px"><dl class="kv"><dt>Fahrzeug</dt><dd>${plate("M-EP 6060")}</dd><dt>Dauer</dt><dd>2 Stunden</dd><dt>Preis</dt><dd>9,00 €</dd></dl></div>
+    ${run?`<div class="card center" style="margin-top:10px"><div class="ring s-ok">P</div><b>Parkvorgang läuft</b><p class="sub">bis ${hm(S.now+120)}</p></div>`:`<button class="pill full" style="margin-top:14px;background:#2b2d33;color:#fff" data-id="b-ext-start">Parkvorgang starten</button>`}
+    <p class="sub" style="font-size:11px;margin-top:12px;text-align:center">Gebühr und Provision laufen hier über die Plattform.</p>`;
+  },
+  mailimp(){
+    return `<div class="simbar">Simulation · Import-Postfach buchungen@olympiawerk.de</div><div class="mail"><div class="from"><span class="chip c-parkimeter">Parkimeter</span><span class="sub">${hm(S.now)}</span></div>
+    <b>Buchungsbestätigung PM-30244</b><pre>Reservierung: PM-30244
+Zeitraum: 02.12. 14:00 – 18:00
+Fahrzeug / Notiz: "silberner
+Golf, fs pm-77"</pre><p class="sub" style="margin-top:10px">Das Kennzeichen steht nur im Freitext – der Parser kann es nicht sicher zuordnen.</p></div>
+    <div class="alert s-warn" style="margin-top:10px">→ Landet beim Admin unter „Zu prüfen“</div>`;
+  }
+};
+
+/* ---------- CONTROLLER views ---------- */
+const cTop=()=>`<div class="top"><div class="row"><div class="logo">K</div><div><b>Kontrolle</b><p class="sub" style="font-size:12px">${S.ctrlUser}</p></div></div><div class="nav"><button class="on">Prüfen</button><button data-cnav="sights">Sichtungen${S.sight.filter(s=>s.st==="offen").length?" ("+S.sight.filter(s=>s.st==="offen").length+")":""}</button></div></div>`;
+function sightCard(s){
+  const left=30-(S.now-s.t1),ready=left<=0;
+  return `<div class="card"><div class="between">${plate(s.plate)}<span class="chip ${ready?"s-bad":"s-warn"}">${ready?"Bereit für Foto 2":"noch "+left+" Min."}</span></div>
+  <div class="row" style="margin-top:10px"><div class="photo" style="width:96px">${car(s.plate)}</div><div class="sub" style="font-size:12px">Foto 1 · ${hm(s.t1)}<br>${s.typ}</div></div>
+  <div class="grid2" style="margin-top:10px"><button class="pill wht sm" data-id="c-gone" ${ready?"":"disabled"}>Nicht mehr vor Ort</button><button class="pill blk sm" data-id="c-photo2" ${ready?"":"disabled"}>Foto 2 aufnehmen</button></div></div>`;
+}
+const C={
+  invite(){
+    return `<div class="simbar">Postfach von Jonas Weber</div><div class="mail"><div class="from"><div class="logo">OW</div><div><b>Olympiawerk Parken</b><p class="sub">an jonas.weber@olympiawerk.de</p></div></div>
+    <b>Ihr Zugang zur Kontroll-App</b><p style="margin:8px 0">Hallo Jonas, Sie wurden als Kontrolleur angelegt. Ihr Einmal-Passwort (72 Std. gültig):</p>
+    <div class="card mono center" style="font-size:22px;background:var(--soft);border:0">K7p-29xq</div><p class="sub" style="margin:10px 0">Beim ersten Login legen Sie ein eigenes Passwort fest.</p>
+    <button class="pill blk full" data-id="c-open-app">Kontroll-App öffnen</button></div>`;
+  },
+  login(){
+    return `<div class="center" style="margin-top:50px"><div class="logo" style="width:56px;height:56px;font-size:18px">K</div><h1>Kontroll-App</h1><p class="sub">Olympiawerk Parken</p></div>
+    <div class="stack" style="margin-top:26px"><div class="field">E-Mail<div class="in">jonas.weber@olympiawerk.de</div></div><div class="field">Einmal-Passwort<div class="in">••••••••</div></div>
+    <button class="pill blk full" data-id="c-login">Anmelden</button></div>`;
+  },
+  setpw(){
+    return `<h1 style="margin-top:30px">Neues Passwort festlegen</h1><p class="sub" style="margin-bottom:18px">Aus Sicherheitsgründen müssen Sie das Einmal-Passwort jetzt ersetzen.</p><div class="stack">
+    <div class="field">Neues Passwort<div class="in">••••••••••••</div></div><div class="field">Wiederholen<div class="in">••••••••••••</div></div>
+    <p class="sub" style="font-size:12px">✓ mind. 10 Zeichen ✓ Zahl ✓ Sonderzeichen</p><button class="pill blk full" data-id="c-setpw">Speichern & starten</button></div>`;
+  },
+  home(){
+    const open=S.sight.filter(s=>s.st==="offen");
+    return cTop()+`<button class="card" data-id="c-cam" style="width:100%;background:var(--ink);color:#fff;border:0;padding:22px;text-align:left;border-radius:24px">
+    <div class="ring" style="background:rgba(255,255,255,.12);width:56px;height:56px;font-size:24px">◉</div><h1 style="color:#fff;margin-top:14px">Kennzeichen prüfen</h1><p class="sub" style="color:#b9bcc4">Foto aufnehmen · Abgleich mit allen Buchungen</p></button>
+    <div class="field" style="margin-top:12px">oder manuell eingeben<div class="in" style="color:#a3a7af">z. B. M-AB 1234</div></div>
+    <div class="between" style="margin:18px 0 8px"><h2>Offene Sichtungen</h2><span class="sub">${open.length}</span></div>
+    ${open.length?`<div class="stack">${open.map(sightCard).join("")}</div>`:`<p class="sub">Keine offenen Sichtungen.</p>`}`;
+  },
+  sights(){return C.home()},
+  camera(){
+    return `<div class="cam"><div style="height:46px"></div><div class="vf">${car(S.C.plate,null,true)}<div class="frame"></div></div>
+    <div class="ctl"><p style="margin:0 0 10px;font-size:12px;opacity:.8">Kennzeichen im Rahmen platzieren</p><button class="shutter" data-id="c-shutter"><i></i></button></div></div>`;
+  },
+  confirm(){
+    const low=S.C.conf<90;
+    return cTop()+`<div class="photo">${car(S.C.plate,ts(S.now))}</div><div class="card" style="margin-top:12px">
+    <div class="between"><h2>Erkanntes Kennzeichen</h2><span class="chip ${low?"s-warn":"s-ok"}">${S.C.conf} % sicher</span></div>
+    <div class="field" style="margin-top:10px"><div class="in mono" style="font-size:20px;justify-content:space-between;${low?"border-color:#F59E0B":""}" ${low?'data-id="c-edit-plate"':""}>${S.C.ocr}<span style="font-size:12px;color:var(--mut);font-family:Inter">✎ ändern</span></div></div>
+    ${low?`<p class="sub" style="color:var(--warn);font-size:12px;margin-top:8px">Unsicher erkannt (O/0, I/1). Bitte mit dem Schild vergleichen.</p>`:""}</div>
+    <button class="pill blk full" style="margin-top:12px" data-id="c-check" ${low?"disabled":""}>Abgleichen</button>`;
+  },
+  result(){
+    const r=S.C.res,p=S.C.ocr;
+    if(r.t==="ok")return cTop()+`<div class="card center" style="background:var(--ok2);border:0;padding:24px"><div class="ring" style="background:var(--ok);color:#fff">✓</div><h1 style="color:var(--ok)">Buchung gefunden</h1>${plate(p,1)}</div>
+      <div class="card" style="margin-top:10px"><dl class="kv"><dt>Quelle</dt><dd>${srcChip(r.b.src)}</dd><dt>Gültig</dt><dd>${hm(r.b.start)} – ${hm(r.b.end)}</dd><dt>Status</dt><dd>${statChip(r.b)}</dd></dl></div>
+      ${S.C.note?`<div class="alert s-ok" style="margin-top:10px">${S.C.note}</div>`:""}<button class="pill blk full" style="margin-top:12px">Nächstes Fahrzeug</button>`;
+    const exp=r.t==="exp";
+    return cTop()+`<div class="card center" style="background:${exp?"var(--warn2)":"var(--bad2)"};border:0;padding:24px"><div class="ring" style="background:${exp?"#F59E0B":"#EF4444"};color:#fff">${exp?"!":"×"}</div>
+      <h1 style="color:${exp?"var(--warn)":"var(--bad)"}">${exp?"Parkzeit abgelaufen":"Keine Buchung gefunden"}</h1>${plate(p,1)}${exp?`<p class="sub">${SRC[r.b.src]} bis ${hm(r.b.end)} · seit ${S.now-r.b.end} Min. abgelaufen</p>`:`<p class="sub">Abgleich: Direkt, Manuell, Easypark, Parkster, Parkimeter</p>`}</div>`;
+  },
+  reported(){
+    const v=S.viol[S.viol.length-1];
+    return cTop()+`<div class="center" style="margin-top:26px"><div class="ring s-bad">!</div><h1>Verstoß gemeldet</h1><p class="sub">Der Admin sieht ihn jetzt unter „Parkverstöße“.</p></div>
+    <div class="card" style="margin-top:14px"><div class="between">${plate(v.plate)}<span class="chip s-bad">Offen</span></div><dl class="kv" style="margin-top:12px"><dt>Foto 1</dt><dd>${hm(v.t1)}</dd><dt>Foto 2</dt><dd>${hm(v.t2)}</dd><dt>Abstand</dt><dd>${v.t2-v.t1} Min.</dd></dl></div>
+    <button class="pill blk full" style="margin-top:12px">Zur Startseite</button>`;
+  },
+  closed(){
+    return cTop()+`<div class="center" style="margin-top:30px"><div class="ring s-mut">✓</div><h1>Sichtung geschlossen</h1><p class="sub">${S.C.note}</p><span class="chip s-ok">Kein Verstoß</span></div><button class="pill blk full" style="margin-top:20px">Zur Startseite</button>`;
+  }
+};
+
+/* ---------- modals ---------- */
+const MOD={
+  applepay:()=>`<div class="ovl"><div class="sheet dk"><div class="between"><b style="font-size:18px"> Pay</b><button data-id="b-cancel-pay" style="color:#9ea3ad">Abbrechen</button></div>
+    <div class="between" style="border-top:1px solid #33353b;padding-top:12px"><span style="color:#9ea3ad">Karte</span><span>Visa ••4329</span></div>
+    <div class="between" style="border-top:1px solid #33353b;padding-top:12px"><span style="color:#9ea3ad">Olympiawerk Parken</span><b style="font-size:20px">14,00 €</b></div>
+    <button class="pill full" style="background:#fff;color:#111;margin-top:6px" data-id="b-confirm-pay">Mit Face ID bestätigen</button></div></div>`,
+  nf:()=>{
+    const sid=S.C.sid,s=S.sight.find(x=>x.id===sid),ok=s&&S.now-s.t1>=30;
+    return `<div class="ovl"><div class="sheet"><h2 style="font-size:18px">${S.C.res.t==="exp"?"Parkzeit abgelaufen":"Kein gültiger Parkvorgang"}</h2><p class="sub">Was möchten Sie tun?</p>
+    <button class="opt" data-id="c-mark" ${s?"disabled":""}><span class="ico" style="background:var(--warn2);color:var(--warn)">1</span><span><b>Vermerken</b><small>${s?"Bereits vermerkt um "+hm(s.t1):"Foto 1 speichern · nach 30 Min. erneut prüfen"}</small></span></button>
+    <button class="opt" data-id="c-report" ${ok?"":"disabled"}><span class="ico" style="background:var(--bad2);color:var(--bad)">!</span><span><b>Reporten</b><small>${ok?"Verstoß mit Foto 1 und 2 melden":"Erst nach 30 Min. Freiparkzeit möglich"}</small></span></button>
+    <button class="pill wht full" style="height:44px">Abbrechen</button></div></div>`;
+  }
+};
+
+/* ---------- scenarios ---------- */
+const st=(w,t,d,go,run)=>({w,t,d,go,run});
+const scan=(plate,o={})=>[
+  st("C","Kamera öffnen",o.d0||"Kontrolleur tippt auf „Kennzeichen prüfen“.","c-cam",s=>{s.C.v="home";s.M.C=null}),
+  st("C","Foto aufnehmen","Kennzeichen anvisieren und auslösen.","c-shutter",s=>{s.C.v="camera";s.C.plate=plate}),
+  st("C","Kennzeichen bestätigen",`Plate Recognizer erkennt „${o.ocr||plate}“ (${o.conf||98} %). Kontrolleur bestätigt.`,o.conf<90?"c-edit-plate":"c-check",s=>{s.C.v="confirm";s.C.ocr=o.ocr||plate;s.C.conf=o.conf||98})
+];
+const result=(t,d,go,extra)=>st("C",t,d,go,s=>{s.C.v="result";s.C.res=check(s.C.ocr);s.M.C=s.C.res.t==="ok"?null:"nf";extra&&extra(s)});
+const mark=(typ)=>st("C","Sichtung läuft","Foto 1 ist mit Server-Zeitstempel gespeichert. Der Countdown läuft – noch kein Verstoß.","sim-time",s=>{
+  const id=s.sight.length+1;s.sight.push({id,plate:s.C.plate,t1:s.now,st:"offen",typ,conf:s.C.conf});s.C.sid=id;s.C.v="home";s.M.C=null});
+const jump=(d)=>st("C","30 Minuten später",d||"Die Freiparkzeit ist um. Foto 2 ist jetzt freigeschaltet.","c-photo2",s=>{s.now+=31;s.C.v="home";s.M.C=null});
+const photo2=(plate)=>[
+  st("C","Foto 2 aufnehmen","Gleiches Fahrzeug, zweites Foto.","c-shutter",s=>{s.C.v="camera";s.C.plate=plate}),
+  st("C","Erneut bestätigen","Kennzeichen wird erneut erkannt.","c-check",s=>{s.C.v="confirm";s.C.ocr=plate;s.C.conf=97})
+];
+const report=(desc)=>st("C","Verstoß gemeldet","Beide Fotos, Zeitstempel und Kennzeichen sind als Verstoß gespeichert.","a-tab-viol",s=>{
+  const sg=s.sight.find(x=>x.id===s.C.sid);sg.st="verstoß";sg.t2=s.now;const id=s.viol.length+1;
+  s.viol.push({id,plate:sg.plate,t1:sg.t1,t2:s.now,by:s.ctrlUser,conf:sg.conf,st:"offen",typ:desc,last:s.C.res.b?SRC[s.C.res.b.src]+" bis "+hm(s.C.res.b.end):null});s.newV=id;s.C.v="reported";s.M.C=null;s.A.v="dash"});
+
+const SCEN=[
+ {g:"Buchen",n:"Direktbuchung (Neukunde)",steps:[
+  st("B","Tarif wählen","Kunde scannt den QR-Code am Gelände und wählt das Tagesticket.","b-next",s=>{s.B.v="landing"}),
+  st("B","Anmelden","Login mit Apple – kein Passwort nötig.","b-apple",s=>{s.B.v="login"}),
+  st("B","Fahrzeug anlegen","Kennzeichen MÜ-XYZ 1234 wird im Konto gespeichert.","b-save-veh",s=>{s.B.v="vehicle"}),
+  st("B","Zusammenfassung","Preis, Zeitraum, Kennzeichen prüfen und bezahlen.","b-pay",s=>{s.B.v="summary"}),
+  st("B","Apple Pay","Zahlung über Stripe bestätigen.","b-confirm-pay",s=>{s.M.B="applepay"}),
+  st("A","Buchung erscheint beim Admin","Stripe meldet die Zahlung → Buchung ist sofort da, Quelle „Direkt“, Rechnung verschickt.","a-row-new",s=>{
+    s.M.B=null;s.B.v="success";const b=addBooking({plate:"MÜ-XYZ 1234",src:"direkt",start:s.now,end:23*60+59,cust:"Lena Hoffmann",inv:newInv()});b.log.push([s.now,"Zahlung über Stripe erhalten"],[s.now,"Rechnung "+b.inv+" per Mail gesendet"]);s.A.v="bookings"}),
+  st("A","Details ansehen","Admin sieht Quelle, Zahlung und Rechnung.","c-cam",s=>{s.A.v="booking";s.A.id=s.newB}),
+  ...scan("MÜ-XYZ 1234").slice(1),
+  result("Buchung gefunden","Abgleich über alle Quellen: gültig bis 23:59 – Kontrolleur geht weiter.",null)
+ ]},
+ {g:"Buchen",n:"Zahlung abgebrochen",steps:[
+  st("B","Tarif wählen","Bestandskundin wählt das Tagesticket.","b-next",s=>{s.B.v="landing";s.cust.logged=true}),
+  st("B","Zusammenfassung","Fahrzeug ist bereits gespeichert.","b-pay",s=>{s.B.v="summary"}),
+  st("B","Zahlung abbrechen","Kundin bricht im Apple-Pay-Dialog ab.","b-cancel-pay",s=>{s.M.B="applepay"}),
+  st("A","Platz reserviert","Die Buchung wird 15 Min. als „Reserviert“ gehalten – zählt nicht für die Kontrolle.","sim-time",s=>{s.M.B=null;const b=addBooking({plate:"MÜ-XYZ 1234",src:"direkt",start:s.now,end:23*60+59,status:"reserviert",cust:"Lena Hoffmann"});b.log.push([s.now,"Zahlung abgebrochen – 15 Min. reserviert"]);s.B.v="cancelled";s.A.v="bookings"}),
+  st("A","Reservierung verfallen","Nach 15 Min. ohne Zahlung: Status „Abgebrochen“, der Platz ist wieder frei.",null,s=>{s.now+=16;const b=s.bookings.find(x=>x.id===s.newB);b.status="abgebrochen";b.log.push([s.now,"Reservierung verfallen"]);s.A.v="booking";s.A.id=b.id})
+ ]},
+ {g:"Buchen",n:"Telefonbuchung mit Zahlungslink",steps:[
+  st("A","Buchung anlegen","Herr Becker ruft an. Der Admin legt die Buchung selbst an.","a-new",s=>{s.A.v="dash"}),
+  st("A","Daten eingeben","Kennzeichen, Zeitraum, Tarif – Zahlungsart „Zahlungslink“.","a-send-invoice",s=>{s.A.v="newb"}),
+  st("B","Mail mit Rechnung","Stripe-Rechnung mit Zahlungslink und QR-Code geht an den Kunden. Status: Zahlung offen.","b-mail-pay",s=>{
+    const b=addBooking({plate:"M-TB 2525",src:"manuell",start:15*60,end:15*60+24*60-1,status:"offen",cust:"Thomas Becker",inv:newInv()});b.log.push([s.now,"Rechnung "+b.inv+" mit Zahlungslink gesendet"]);s.A.v="sent";s.A.id=b.id;s.B.v="inbox"}),
+  st("B","Online bezahlen","Kunde zahlt über die Stripe-Seite.","b-pay-link",s=>{s.B.v="paypage"}),
+  st("A","Automatisch bezahlt","Stripe-Webhook „Rechnung bezahlt“ → Buchung springt auf „Bezahlt“.",null,s=>{s.B.v="paid";const b=s.bookings.find(x=>x.id===s.newB);b.status="bezahlt";b.log.push([s.now,"Zahlung über Stripe erhalten"]);s.A.v="booking";s.A.id=b.id})
+ ]},
+ {g:"Plattformen",n:"Easypark-Buchung (API)",steps:[
+  st("B","Parken über Easypark","Ein Fahrer startet den Parkvorgang in der Easypark-App (fremde App, nur simuliert).","b-ext-start",s=>{s.B.v="ext"}),
+  st("A","API-Abgleich","Der Hintergrund-Job holt die Buchung über die API – Quelle „Easypark“.","a-row-new",s=>{s.B.run=true;const b=addBooking({plate:"M-EP 6060",src:"easypark",start:s.now,end:s.now+120,price:900,ext:"EP-88231"});b.log=[[s.now,"Über Easypark-API importiert"]];s.A.v="bookings"}),
+  st("A","Keine Rechnung durch Olympiawerk","Zahlung und Beleg laufen über Easypark – nur die Kontrolle braucht die Daten.","c-cam",s=>{s.A.v="booking";s.A.id=s.newB}),
+  ...scan("M-EP 6060").slice(1),
+  result("Buchung gefunden","Gültig über Easypark – der Kontrolleur muss kein zweites System öffnen.",null)
+ ]},
+ {g:"Plattformen",n:"Parkimeter-Mail nicht lesbar",steps:[
+  st("B","Mail kommt rein","Die Bestätigungs-Mail landet im Import-Postfach. Kennzeichen nur im Freitext.","a-review",s=>{s.B.v="mailimp";s.review=[1];s.A.v="dash"}),
+  st("A","Zu prüfen","Admin öffnet die Mail. Nummer und Zeitraum erkannt, Kennzeichen fehlt.","a-review-save",s=>{s.A.v="review"}),
+  st("A","Kennzeichen ergänzt","Buchung ist übernommen, Quelle „Parkimeter“.","c-cam",s=>{s.review=[];const b=addBooking({plate:"FS-PM 77",src:"parkimeter",start:14*60,end:18*60,ext:"PM-30244"});b.log=[[s.now-2,"Mail empfangen – Kennzeichen nicht erkannt"],[s.now,"Von Sandra ergänzt und übernommen"]];s.A.v="bookings"}),
+  ...scan("FS-PM 77").slice(1),
+  result("Buchung gefunden","Auch Mail-Buchungen sind bei der Kontrolle sofort gültig.",null)
+ ]},
+ {g:"Kontrolle",n:"Parkverstoß",steps:[
+  ...scan("M-AB 4711"),
+  result("Keine Buchung gefunden","Kein Treffer in allen Quellen. Dialog: Reporten ist noch gesperrt – erst vermerken.","c-mark"),
+  mark("Keine Buchung"),
+  jump(),
+  ...photo2("M-AB 4711"),
+  result("Immer noch keine Buchung","Zweiter Abgleich ohne Treffer – jetzt ist „Reporten“ freigeschaltet.","c-report"),
+  report("Keine Buchung"),
+  st("A","Parkverstöße","Der neue Verstoß erscheint beim Admin.","a-viol-row",s=>{s.A.v="viols"}),
+  st("A","Verstoß im Detail","Kennzeichen, beide Fotos, Zeitstempel, Abstand und Kontrolleur – Grundlage für das Schreiben.",null,s=>{s.A.v="viol";s.A.id=s.newV})
+ ]},
+ {g:"Kontrolle",n:"Parkzeit abgelaufen",steps:[
+  ...scan("M-EX 501"),
+  result("Parkzeit abgelaufen","Easypark-Buchung bis 13:40 – seit 30 Min. abgelaufen. Erst vermerken.","c-mark"),
+  mark("Parkzeit überschritten"),
+  jump("Nach weiteren 30 Min. steht das Fahrzeug immer noch da."),
+  ...photo2("M-EX 501"),
+  result("Weiterhin abgelaufen","Keine Verlängerung – Reporten ist möglich.","c-report"),
+  report("Parkzeit überschritten"),
+  st("A","Verstoß beim Admin","Typ „Parkzeit überschritten“, letzte Buchung wird angezeigt.","a-viol-row",s=>{s.A.v="viols"}),
+  st("A","Details","Inklusive Hinweis auf die abgelaufene Easypark-Buchung.",null,s=>{s.A.v="viol";s.A.id=s.newV})
+ ]},
+ {g:"Kontrolle",n:"Nachträglich gebucht",steps:[
+  ...scan("M-NB 3030"),
+  result("Keine Buchung gefunden","Kein Treffer – Kontrolleur vermerkt das Fahrzeug.","c-mark"),
+  st("B","Fahrer bucht nach","Der Fahrer sieht das Schild und bucht schnell per QR-Code.","b-next",s=>{const id=s.sight.length+1;s.sight.push({id,plate:"M-NB 3030",t1:s.now,st:"offen",typ:"Keine Buchung",conf:98});s.C.sid=id;s.C.v="home";s.M.C=null;s.B.v="landing";s.cust.plate="M-NB 3030";s.cust.name="Felix Neumann"}),
+  st("B","Bezahlen","Fahrzeug ist im Konto gespeichert.","b-pay",s=>{s.now+=4;s.B.v="summary"}),
+  st("B","Apple Pay","Zahlung bestätigen.","b-confirm-pay",s=>{s.M.B="applepay"}),
+  st("A","Buchung ist da","Neue Direktbuchung für M-NB 3030.","sim-time",s=>{s.M.B=null;s.B.v="success";addBooking({plate:"M-NB 3030",src:"direkt",start:s.now,end:23*60+59,cust:"Felix Neumann",inv:newInv()});s.A.v="bookings"}),
+  st("C","30 Minuten später","Foto 2 ist freigeschaltet.","c-photo2",s=>{s.now+=27;s.C.v="home";s.B.v="idle"}),
+  ...photo2("M-NB 3030"),
+  result("Jetzt gültig","Beim zweiten Abgleich gibt es eine Buchung – die Sichtung wird ohne Verstoß geschlossen.",null,s=>{const g=s.sight.find(x=>x.id===s.C.sid);g.st="erledigt";s.C.note="Sichtung geschlossen – nachträglich gebucht"})
+ ]},
+ {g:"Kontrolle",n:"Fahrzeug weggefahren",steps:[
+  ...scan("M-WG 1200"),
+  result("Keine Buchung gefunden","Kein Treffer – vermerken.","c-mark"),
+  mark("Keine Buchung"),
+  st("C","30 Minuten später","Der Stellplatz ist leer.","c-gone",s=>{s.now+=31;s.C.v="home"}),
+  st("C","Sichtung geschlossen","„Nicht mehr vor Ort“ – kein Verstoß, die Fotos werden nach der Frist gelöscht.",null,s=>{const g=s.sight.find(x=>x.id===s.C.sid);g.st="erledigt";s.C.note="Fahrzeug nicht mehr vor Ort.";s.C.v="closed"})
+ ]},
+ {g:"Kontrolle",n:"Kennzeichen falsch erkannt",steps:[
+  ...scan("M-OC 1080",{ocr:"M-OC 1O8O",conf:64}),
+  st("C","Korrigiert","Kontrolleur vergleicht mit dem Schild und korrigiert O → 0.","c-check",s=>{s.C.ocr="M-OC 1080";s.C.conf=100}),
+  result("Buchung gefunden","Mit dem korrigierten Kennzeichen wird die Direktbuchung gefunden – ohne Korrektur wäre es ein falscher Verdacht gewesen.",null)
+ ]},
+ {g:"Verwaltung",n:"Kontrolleur anlegen",steps:[
+  st("A","Mehr öffnen","Admin geht zu den Kontrolleuren.","a-more-ctrl",s=>{s.A.v="more";s.C.v="idle0"}),
+  st("A","Kontrolleure","Bisher ein Zugang.","a-ctrl-new",s=>{s.A.v="ctrls"}),
+  st("A","Daten eingeben","Name und E-Mail reichen.","a-ctrl-send",s=>{s.A.v="ctrlnew"}),
+  st("C","Einladung erhalten","Jonas bekommt das Einmal-Passwort per Mail.","c-open-app",s=>{s.ctrls.push({name:"Jonas Weber",email:"jonas.weber@olympiawerk.de",st:"Eingeladen"});s.A.v="ctrls";s.C.v="invite"}),
+  st("C","Erster Login","Login mit dem Einmal-Passwort.","c-login",s=>{s.C.v="login"}),
+  st("C","Passwort ändern","Ohne neues Passwort kein Zugriff.","c-setpw",s=>{s.C.v="setpw"}),
+  st("C","Startklar","Jonas sieht die Kontroll-App, der Admin sieht ihn als „Aktiv“.",null,s=>{s.ctrlUser="Jonas Weber";s.ctrls[1].st="Aktiv";s.C.v="home"})
+ ]}
+];
+
+/* ---------- engine ---------- */
+function load(i,upto){SC=i;fresh();const sc=SCEN[i];IDX=Math.min(upto??0,sc.steps.length-1);for(let k=0;k<=IDX;k++)sc.steps[k].run(S);draw()}
+function next(){const sc=SCEN[SC];if(IDX<sc.steps.length-1){IDX++;sc.steps[IDX].run(S);draw()}}
+function prev(){if(IDX>0)load(SC,IDX-1)}
+
+function phone(key,label,sub,html,dark){
+  return `<div class="col"><div class="plabel"><b>${key}</b>${label}<span>· ${sub}</span></div><div class="phone"><div class="screen${dark?" dark":""}" data-screen="${key}">
+  <div class="sbar"><span>${hm(S.now)}</span><span class="isl"></span><span class="ic">▮▮▮ <i></i></span></div><div class="body">${html}</div><div class="home-ind"></div></div></div></div>`;
+}
+function legend(){
+  const sc=SCEN[SC],cur=sc.steps[IDX];let g="";
+  const list=SCEN.map((s,i)=>{const h=s.g!==g?`<div class="grp">${(g=s.g)}</div>`:"";return h+`<button class="sc${i===SC?" on":""}" data-sc="${i}">${s.n}<em>${s.steps.length}</em></button>`}).join("");
+  const last=IDX===sc.steps.length-1;
+  return `<aside class="legend">
+  <div class="mode"><button class="${mode==="mobile"?"on":""}" data-mode="mobile">Mobile-Ansicht</button><button class="${mode==="desktop"?"on":""}" data-mode="desktop">Desktop-Ansicht</button></div>
+  <div class="panel"><div class="clock"><span class="sub">Simulierte Uhrzeit</span><b>${hm(S.now)}</b></div></div>
+  <div class="panel"><h3>Szenario</h3>${list}</div>
+  <div class="panel"><h3>${sc.n} · Schritt ${IDX+1}/${sc.steps.length}</h3><div class="steps">${sc.steps.map((s,i)=>`<div class="st ${i<IDX?"done":i===IDX?"cur":""}"><b>${s.w}</b><span><strong>${s.t}</strong>${i===IDX?s.d:""}</span></div>`).join("")}</div>
+  <div class="ctrls" style="margin-top:12px"><button class="pill wht sm" data-ctl="prev" ${IDX?"":"disabled"}>‹ Zurück</button>
+  ${cur.go&&cur.go.startsWith("sim")?`<button class="pill blk sm go" data-id="sim-time">⏩ Zeit vorspulen</button>`:`<button class="pill blk sm" data-ctl="next" ${last?"disabled":""}>Weiter ›</button>`}
+  <button class="pill wht sm" data-ctl="reset">Neu starten</button></div>
+  <p class="note" style="margin-top:10px">${last?"Szenario abgeschlossen. Wähle ein anderes Szenario oder starte neu.":"Tippe auf das violett markierte Element im Bildschirm – oder auf „Weiter“."}</p></div>
+  <p class="note">Klickbarer Prototyp mit Beispieldaten – keine echten Kunden, Zahlungen oder Plattform-Verbindungen.</p></aside>`;
+}
+const VN={dash:"Übersicht",bookings:"Buchungen",booking:"Buchung",viols:"Verstöße",viol:"Verstoß",newb:"Neue Buchung",sent:"Rechnung",more:"Mehr",ctrls:"Kontrolleure",ctrlnew:"Kontrolleur anlegen",review:"Zu prüfen",
+idle:"–",landing:"Buchen",login:"Anmelden",vehicle:"Fahrzeug",summary:"Zusammenfassung",success:"Bestätigt",cancelled:"Abgebrochen",inbox:"Mail",paypage:"Zahlung",paid:"Bezahlt",ext:"Plattform-App",mailimp:"Import-Postfach",
+invite:"Einladung",setpw:"Passwort",home:"Prüfen",sights:"Sichtungen",camera:"Kamera",confirm:"Bestätigen",result:"Ergebnis",reported:"Gemeldet",closed:"Geschlossen",idle0:"–"};
+function draw(){
+  const cv=S.C.v==="idle0"?"idle":S.C.v;
+  const a=A[S.A.v](),b=B[S.B.v](),c=(cv==="idle"?B.idle:C[cv])();
+  const mod=k=>S.M[k]?MOD[S.M[k]]():"";
+  let html;
+  if(mode==="desktop"){
+    html=`<div class="col"><div class="plabel"><b>A</b>Admin<span>· Desktop · ${VN[S.A.v]}</span></div><div class="browser"><div class="chrome"><i></i><i></i><i></i><div class="url">admin.olympiawerk.de/${S.A.v}</div></div><div class="desk" data-screen="A">${a}</div></div></div>`;
+  }else{
+    html=phone("A","Admin",VN[S.A.v],a+mod("A"))+phone("B","Kunde",VN[S.B.v],b+mod("B"))+phone("C","Kontrolleur",VN[S.C.v],c+mod("C"),cv==="camera");
+  }
+  $("#stage").innerHTML=html+legend();
+  const go=SCEN[SC].steps[IDX].go;
+  if(go){const el=document.querySelector(`[data-id="${go}"]`);if(el){el.classList.add("go");el.removeAttribute("disabled");
+    const scr=el.closest(".screen");if(scr&&!go.startsWith("sim")){const t=document.createElement("div");t.className="tip";t.textContent="Hier tippen";scr.appendChild(t)}}}
+  const cs=document.querySelector(".st.cur");if(cs)cs.parentElement.scrollTop=cs.offsetTop-cs.parentElement.offsetTop-80;
+  fit();
+}
+function fit(){
+  const st=$("#stage");st.style.transform="none";
+  const w=st.scrollWidth,h=st.scrollHeight;const z=Math.max(.42,Math.min(1,(innerWidth-4)/w,(innerHeight-4)/h));
+  st.style.transform=z<1?`scale(${z})`:"none";document.body.style.height=z<1?h*z+"px":"";
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-id],[data-nav],[data-sc],[data-ctl],[data-mode],[data-vst],[data-cnav]");if(!t)return;
+  const cur=SCEN[SC].steps[IDX];
+  if(t.dataset.id&&t.dataset.id===cur.go){next();return}
+  if(t.dataset.sc){load(+t.dataset.sc);return}
+  if(t.dataset.mode){mode=t.dataset.mode;draw();return}
+  if(t.dataset.ctl){({next,prev,reset:()=>load(SC)})[t.dataset.ctl]();return}
+  if(t.dataset.vst){const v=S.viol.find(x=>x.id===S.A.id);v.st=t.dataset.vst;draw();return}
+  if(t.dataset.nav&&A[t.dataset.nav]){if(["booking","viol"].includes(t.dataset.nav)&&!t.dataset.arg)return;S.A.v=t.dataset.nav;if(t.dataset.arg)S.A.id=+t.dataset.arg;draw()}
+});
+addEventListener("resize",fit);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev()});
+load(0);
+}
+</script>
+</body>
+</html>

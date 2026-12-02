@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparrechner Direktbuchung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: ruhig, sachlich, beweisbar – ein Rechenwerkzeug für ein Kundengespräch, kein Werbeblatt.
+   IDEA: eine Abrechnung, die man gemeinsam ausfüllt – Eingaben links, Ergebnis wie eine Summenzeile rechts.
+   PICTURE: das große Jahresergebnis plus Balken je Kanal (Provision heute vs. Stripe künftig).
+   COLOUR/TYPE: Simplifyd – Papier #F6F6F3, Anthrazit #1A1A1A, Lime #CDEB00 nur als Signal; Space Grotesk + Inter.
+   LAYOUT: zwei Spalten ab 960px (Eingaben | klebendes Ergebnis), darunter Rechenweg; mobil gestapelt. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6f3,#141413);--card:light-dark(#ffffff,#1f1f1e);--ink:light-dark(#1a1a1a,#f5f5f2);
+--muted:light-dark(#5f5f5c,#a6a6a2);--line:light-dark(#e4e4e1,#343432);--lime:#cdeb00;--lime-d:#b8d400;
+--soft:light-dark(#f2fac2,#2a2e12);--bar-a:light-dark(#1a1a1a,#e8e8e4);--bar-b:light-dark(#b6b6b1,#5a5a57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Poppins,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px) 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font:600 18px "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.brand b{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lime);margin-right:8px}
+h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:20ch}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stack-g{display:grid;gap:16px}
+h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.ch{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.ch-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ch-head input[type=text]{font:600 17px "Space Grotesk",sans-serif;border:0;background:transparent;color:var(--ink);padding:4px 0;flex:1}
+.ch.off .fields{opacity:.4}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.f,.f label{height:100%}.f label{display:flex;flex-direction:column;justify-content:space-between}
+.f input{width:100%;margin-top:6px;font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:right;min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lime)}
+.sw{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.sw:checked{background:var(--ink)}.sw:checked::after{transform:translateX(18px);background:var(--lime)}
+.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.res{position:sticky;top:20px;display:grid;gap:16px}
+.hero{background:#1a1a1a;color:#f5f5f2;border-radius:24px;padding:26px;border:1px solid #343432}
+.hero .k{font-size:14px;color:#a6a6a2;margin:0}
+.big{font:700 clamp(40px,6vw,68px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:10px 0 6px;white-space:nowrap}
+.big span{box-shadow:inset 0 -.18em 0 rgba(205,235,0,.55)}
+.sub{color:#cfcfca;margin:0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#343432;border-radius:16px;overflow:hidden;margin-top:20px}
+.kpis div{background:#232322;padding:14px}
+.kpis small{display:block;color:#a6a6a2;font-size:13px}
+.kpis b{font:600 20px "Space Grotesk",sans-serif;white-space:nowrap}
+.share{margin-top:20px}
+.share-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#cfcfca}
+.share-top b{font:700 22px "Space Grotesk",sans-serif;color:#f5f5f2}
+input[type=range]{width:100%;accent-color:var(--lime);height:44px;margin:0}
+.note{font-size:13px;color:#a6a6a2;margin:14px 0 0;line-height:1.45}
+.bars{display:grid;gap:14px}
+.bar-l{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}
+.bar-l b{white-space:nowrap}
+.track{height:10px;border-radius:999px;background:var(--line);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.empty{color:var(--muted);font-size:14px;margin:0}
+details{margin-top:28px}
+summary{cursor:pointer;font:600 20px "Space Grotesk",sans-serif;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px}
+summary::before{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--lime);color:#1a1a1a;font-size:18px}
+details[open] summary::before{content:"–"}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:13px}
+tfoot td{font-weight:600;border-bottom:0}
+.formula{font:14px/1.7 "Space Mono",ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;overflow-x:auto;white-space:pre}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;border-radius:16px;padding:12px 18px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:transform .22s cubic-bezier(.22,1,.36,1),background .22s}
+button.pri{background:var(--lime);border-color:var(--lime);color:#1a1a1a}
+button.pri:hover{background:var(--lime-d)}button:active{transform:scale(.985)}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:80ch}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--soft);color:var(--ink);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+@media(max-width:600px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><b></b>simplifyd <span style="color:var(--muted);font-weight:500">× Olympiawerk</span></div>
+  <div class="btns">
+    <button type="button" id="demo">Beispielwerte laden</button>
+    <button type="button" id="reset">Zurücksetzen</button>
+  </div>
+</header>
+
+<h1>Was bleibt bei Ihnen, wenn direkt gebucht wird?</h1>
+<p class="lead">Tragen Sie die Werte aus Ihren Plattform-Abrechnungen ein. Der Rechner zieht die Stripe-Gebühren, die bei einer eigenen Buchung anfallen würden, von der heutigen Provision ab. Jeder Rechenschritt steht unten offen.</p>
+
+<div class="grid">
+  <section class="stack-g" aria-label="Eingaben">
+    <div>
+      <h2>Buchungskanäle mit Provision</h2>
+      <p class="hint">Werte pro Monat. Felder ohne Gebühr einfach auf 0 lassen. Ein Kanal lässt sich über den Schalter ausblenden.</p>
+      <div class="stack-g" id="channels"></div>
+    </div>
+
+    <div class="card">
+      <h2>Stripe-Gebühren (eigene Plattform)</h2>
+      <p class="hint">Voreingestellt: Stripe-Standardtarif für Karten aus dem EWR. Bitte an den aktuellen Tarif anpassen.</p>
+      <div class="row2">
+        <div class="f"><label for="sp">Gebühr in % vom Umsatz<input id="sp" inputmode="decimal" value="1,5"></label></div>
+        <div class="f"><label for="sf">Fixe Gebühr je Buchung (€)<input id="sf" inputmode="decimal" value="0,25"></label></div>
+        <div class="f"><label for="rb">Rabatt für Direktbuchung (%)<input id="rb" inputmode="decimal" value="0"></label></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Zur Einordnung</h2>
+      <div class="row2">
+        <div class="f"><label for="sl">Anzahl Stellplätze<input id="sl" inputmode="numeric" value=""></label></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="res" aria-live="polite">
+    <div class="hero">
+      <p class="k">Einsparpotenzial pro Jahr <span class="tag" id="demoTag" hidden style="color:#1a1a1a;background:#cdeb00">Beispielwerte, nicht Ihre Zahlen</span></p>
+      <p class="big num"><span id="rYear">0 €</span></p>
+      <p class="sub" id="rSub">Noch keine Werte eingetragen.</p>
+      <div class="kpis">
+        <div><small>Provision heute / Jahr</small><b id="rProv">0 €</b></div>
+        <div><small>Stripe-Gebühren / Jahr</small><b id="rStripe">0 €</b></div>
+        <div><small>Ersparnis / Monat</small><b id="rMonth">0 €</b></div>
+        <div><small>Ersparnis je Stellplatz / Jahr</small><b id="rSpot">–</b></div>
+      </div>
+      <div class="share">
+        <div class="share-top"><label for="sh" style="color:#cfcfca;font-size:14px">Anteil, der direkt bucht</label><b id="shv">100 %</b></div>
+        <input type="range" id="sh" min="0" max="100" step="5" value="100">
+      </div>
+      <p class="note" id="rNote"></p>
+    </div>
+
+    <div class="card">
+      <h2>Je Kanal pro Jahr</h2>
+      <div class="bars" id="bars"></div>
+      <div class="legend"><span style="--c:var(--bar-a)">Provision heute</span><span style="--c:var(--lime)">Stripe künftig</span></div>
+    </div>
+  </aside>
+</div>
+
+<details id="way">
+  <summary>Rechenweg anzeigen</summary>
+  <div class="formula" id="formula"></div>
+  <div class="scroll"><table id="tbl"></table></div>
+</details>
+
+<p class="foot">Maximales Einsparpotenzial beim gewählten Anteil an Direktbuchungen, vor Kosten für Betrieb und Wartung der eigenen Plattform. Telefon- und Mail-Buchungen sind nicht enthalten, weil dort heute keine Provision anfällt. Grundlage sind ausschließlich die eingetragenen Werte; es wird angenommen, dass Anzahl und Preis der Buchungen gleich bleiben. Karten außerhalb des EWR und Sonderzahlarten können bei Stripe höhere Gebühren haben.</p>
+</div>
+
+<script>
+{
+const DEF=[{n:"Easypark"},{n:"Parkster"},{n:"Mobypark"},{n:"Parkimeter"}];
+const DEMO=[{b:400,p:12,c:15,x:0},{b:150,p:12,c:15,x:0},{b:120,p:25,c:20,x:0},{b:80,p:25,c:20,x:0}];
+const KEYS=[["b","Buchungen / Monat"],["p","Ø Preis je Buchung (€)"],["c","Provision (%)"],["x","Fixe Gebühr je Buchung (€)"]];
+const eur=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const eur2=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
+const nf=new Intl.NumberFormat("de-DE",{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{v=String(v||"").replace(/\s|€|%/g,"");if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+const fmtIn=n=>n?String(n).replace(".",","):"";
+
+const box=$("channels");
+box.innerHTML=DEF.map((d,i)=>`<div class="ch" id="ch${i}">
+  <div class="ch-head"><input class="sw" type="checkbox" id="on${i}" checked aria-label="Kanal ${esc(d.n)} einbeziehen">
+  <input type="text" id="n${i}" value="${esc(d.n)}" aria-label="Name des Kanals"></div>
+  <div class="fields">${KEYS.map(([k,l])=>`<div class="f"><label for="${k}${i}">${l}<input id="${k}${i}" inputmode="decimal" placeholder="0"></label></div>`).join("")}</div>
+</div>`).join("");
+
+function read(){
+  const sp=num($("sp").value)/100,sf=num($("sf").value),rb=Math.min(num($("rb").value),100)/100,s=Number($("sh").value)/100,spots=num($("sl").value);
+  const ch=DEF.map((d,i)=>({i,name:$("n"+i).value.trim()||d.n,on:$("on"+i).checked,b:num($("b"+i).value),p:num($("p"+i).value),c:num($("c"+i).value)/100,x:num($("x"+i).value)}));
+  return{sp,sf,rb,s,spots,ch};
+}
+function calc(v){
+  const rows=v.ch.filter(c=>c.on).map(c=>{
+    const rev=c.b*c.p, prov=rev*c.c+c.b*c.x;
+    const revD=rev*(1-v.rb), stripe=revD*v.sp+c.b*v.sf, disc=rev*v.rb;
+    const save=v.s*(prov-stripe-disc);
+    return{...c,rev,prov,stripe,disc,save};
+  });
+  const t=k=>rows.reduce((a,r)=>a+r[k],0);
+  return{rows,rev:t("rev"),prov:t("prov"),stripe:t("stripe"),disc:t("disc"),save:t("save")};
+}
+function render(){
+  const v=read(),r=calc(v);
+  DEF.forEach((_,i)=>$("ch"+i).classList.toggle("off",!$("on"+i).checked));
+  $("shv").textContent=Math.round(v.s*100)+" %";
+  const has=r.prov>0;
+  $("rYear").textContent=eur.format(r.save*12);
+  $("rMonth").textContent=eur.format(r.save);
+  $("rProv").textContent=eur.format(v.s*r.prov*12);
+  $("rStripe").textContent=eur.format(v.s*r.stripe*12);
+  $("rSpot").textContent=v.spots&&has?eur.format(r.save*12/v.spots):"–";
+  $("rSub").textContent=has?`Das sind ${eur.format(r.save*36)} in drei Jahren – bei ${Math.round(v.s*100)} % Direktbuchung.`:"Noch keine Werte eingetragen.";
+  $("rNote").textContent=has?`Grundlage: ${nf.format(r.rows.reduce((a,x)=>a+x.b,0))} Plattform-Buchungen mit ${eur.format(r.rev)} Umsatz pro Monat. Vor Kosten für Betrieb und Wartung der Plattform.`:"Tragen Sie links mindestens Buchungen, Preis und Provision eines Kanals ein.";
+  const max=Math.max(1,...r.rows.map(x=>x.prov));
+  $("bars").innerHTML=r.rows.length&&has?r.rows.map(x=>`<div>
+    <div class="bar-l"><span>${esc(x.name)}</span><b>${eur.format(x.save*12)} gespart</b></div>
+    <div class="track" title="Provision"><i style="width:${(x.prov/max*100).toFixed(1)}%;background:var(--bar-a)"></i></div>
+    <div class="track" style="margin-top:4px" title="Stripe"><i style="width:${(x.stripe/max*100).toFixed(1)}%;background:var(--lime)"></i></div>
+  </div>`).join(""):`<p class="empty">Sobald Werte eingetragen sind, erscheint hier der Vergleich je Kanal.</p>`;
+  const pct=n=>nf.format(n*100)+" %";
+  $("formula").textContent=
+`Umsatz            = Buchungen × Ø Preis
+Provision heute   = Umsatz × Provision % + Buchungen × fixe Gebühr
+Stripe künftig    = Umsatz × (1 − Rabatt) × ${pct(v.sp)} + Buchungen × ${eur2.format(v.sf)}
+Rabatt (Kosten)   = Umsatz × ${pct(v.rb)}
+Ersparnis / Monat = ${pct(v.s)} × (Provision heute − Stripe künftig − Rabatt)
+Ersparnis / Jahr  = Ersparnis / Monat × 12`;
+  const tr=x=>`<tr><td>${esc(x.name)}</td><td>${nf.format(x.b)}</td><td>${eur2.format(x.rev)}</td><td>${eur2.format(x.prov)}</td><td>${eur2.format(x.stripe)}</td><td>${eur2.format(x.disc)}</td><td>${eur2.format(x.save)}</td><td>${eur.format(x.save*12)}</td></tr>`;
+  $("tbl").innerHTML=`<thead><tr><th>Kanal</th><th>Buchungen</th><th>Umsatz / Monat</th><th>Provision / Monat</th><th>Stripe / Monat</th><th>Rabatt / Monat</th><th>Ersparnis / Monat</th><th>Ersparnis / Jahr</th></tr></thead>
+  <tbody>${r.rows.map(tr).join("")}</tbody>
+  <tfoot><tr><td>Summe</td><td>${nf.format(r.rows.reduce((a,x)=>a+x.b,0))}</td><td>${eur2.format(r.rev)}</td><td>${eur2.format(r.prov)}</td><td>${eur2.format(r.stripe)}</td><td>${eur2.format(r.disc)}</td><td>${eur2.format(r.save)}</td><td>${eur.format(r.save*12)}</td></tr></tfoot>`;
+  try{localStorage.setItem("sr-olymp",JSON.stringify(snap()))}catch(e){}
+}
+const ids=()=>[...document.querySelectorAll("input")].map(e=>e.id).filter(Boolean);
+function snap(){const o={};ids().forEach(id=>{const e=$(id);o[id]=e.type==="checkbox"?e.checked:e.value});return o}
+function load(o){Object.entries(o||{}).forEach(([id,val])=>{const e=$(id);if(!e)return;if(e.type==="checkbox")e.checked=!!val;else e.value=val})}
+document.addEventListener("input",e=>{if(e.isTrusted&&e.target.id!=="sh")$("demoTag").hidden=true;render()});
+document.addEventListener("change",render);
+$("demo").addEventListener("click",()=>{DEMO.forEach((d,i)=>KEYS.forEach(([k])=>$(k+i).value=fmtIn(d[k])));$("demoTag").hidden=false;render()});
+$("reset").addEventListener("click",()=>{DEF.forEach((d,i)=>{$("n"+i).value=d.n;$("on"+i).checked=true;KEYS.forEach(([k])=>$(k+i).value="")});$("sp").value="1,5";$("sf").value="0,25";$("rb").value="0";$("sl").value="";$("sh").value=100;$("demoTag").hidden=true;render()});
+try{load(JSON.parse(localStorage.getItem("sr-olymp")||"null"))}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

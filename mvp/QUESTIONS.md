@@ -80,6 +80,17 @@
 
 ---
 
+## F. Ergänzt nach dem Klick-Prototyp (03.12.2026)
+
+46. Wird eine Zahlung abgebrochen, halten wir den Platz kurz frei. Sind 15 Minuten in Ordnung?
+47. Was sieht der Kontrolleur bei einer gültigen Buchung? Vorschlag: nur „gültig“, Quelle und Zeitraum – keine Namen oder Kontaktdaten.
+48. Soll das Büro bei einem neuen Verstoß benachrichtigt werden (z. B. per Mail)?
+49. Von welcher Adresse sollen Bestätigungen und Rechnungen kommen, und gibt es Logo und Farben dafür?
+
+> Kundenversion als PDF (48 Fragen, neu gruppiert): `mvp/kunde/Olympiawerk-Offene-Fragen.pdf`
+
+---
+
 ## E. Zeitplan
 
 44. Gibt es ein Wunschdatum für den Start, z. B. vor einer Saison oder Veranstaltung?

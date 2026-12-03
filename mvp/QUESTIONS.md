@@ -12,12 +12,12 @@
 2. **Parkster:** Gleiche Frage – API-Zugang vorhanden oder nur Dashboard?
 3. **Parkimeter:** Steht in den Bestätigungs-Mails das **Kennzeichen**? Bitte 3–5 echte Beispiel-Mails schicken (auch Änderung und Storno, falls vorhanden).
 4. **Mobypark:** Nutzen Sie Mobypark noch? Wenn ja: kommen die Buchungen auch per Mail?
-5. Gibt es weitere Kanäle, über die heute gebucht wird?
+5. ~~Gibt es weitere Kanäle, über die heute gebucht wird?~~ **Geklärt (03.12.2026):** Nein, keine weiteren Kanäle.
 
 ### Volumen (für die Wirtschaftlichkeitsrechnung)
 6. Wie viele Buchungen pro Monat kommen über jede Plattform?
 7. Welcher Umsatz pro Monat läuft über jede Plattform?
-8. Welche Provision zahlen Sie je Plattform (in %, plus feste Gebühren)? Gilt die 15 % für alle?
+8. ~~Welche Provision zahlen Sie je Plattform?~~ **Geklärt (03.12.2026):** Olympiawerk zahlt 15 %, der Parkkunde zusätzlich 5 % – je Plattform.
 9. Wie viele Buchungen kommen per Telefon/Mail pro Monat?
 10. Wie viele Stunden pro Woche kosten heute Kontrollen, Excel-Pflege und Rechnungen?
 11. Wie viele Verstöße stellen Sie heute pro Monat fest – und wie hoch ist die Vertragsstrafe pro Verstoß?
@@ -87,7 +87,7 @@
 48. Soll das Büro bei einem neuen Verstoß benachrichtigt werden (z. B. per Mail)?
 49. Von welcher Adresse sollen Bestätigungen und Rechnungen kommen, und gibt es Logo und Farben dafür?
 
-> Kundenversion als PDF (48 Fragen, neu gruppiert): `mvp/kunde/Olympiawerk-Offene-Fragen.pdf`
+> Kundenversion als PDF: `mvp/kunde/Olympiawerk-Offene-Fragen.pdf` – bewusst gekürzt auf **18 Fragen**, die Technik und Screens betreffen (Plattform-Anbindung, Buchung/Tarife, Kontrolle, Technik). Volumen, Recht/Datenschutz, Rechnungsangaben, Konten und Zeitplan klären wir in einer zweiten Runde.
 
 ---
 
